@@ -62,6 +62,11 @@
       <button mat-flat-button type="button" [disabled]="busy()" (click)="complete()">
         {{ busy() ? 'Wird abgeschlossen…' : 'Aufgabe abschließen' }}
       </button>
+    } @else if (!task.active) {
+      <button mat-stroked-button type="button" class="delete" [disabled]="busy()" (click)="deleteTask()">
+        Löschen
+      </button>
+      <button mat-flat-button type="button" (click)="close()">Schließen</button>
     } @else {
       <button mat-flat-button type="button" (click)="close()">Schließen</button>
     }

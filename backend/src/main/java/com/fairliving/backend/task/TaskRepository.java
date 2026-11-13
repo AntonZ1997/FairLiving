@@ -54,6 +54,7 @@ public class TaskRepository {
         return dslContext
                 .selectFrom(TASK)
                 .where(TASK.ID.eq(id))
+                .and(TASK.DELETED.isFalse())
                 .fetchOptionalInto(TaskRecord.class);
     }
 
@@ -132,6 +133,7 @@ public class TaskRepository {
                 .leftJoin(USER).on(USER.ID.eq(HOUSEHOLD_MEMBER.USER_ID))
                 .where(TASK.HOUSEHOLD_ID.eq(householdId))
                 .and(TASK.ACTIVE.eq(active))
+                .and(TASK.DELETED.isFalse())
                 .orderBy(ASSIGNED_TASK.DUE_DATE.asc().nullsLast(), TASK.NAME.asc())
                 .fetch(r -> new TaskListItemResponse(
                         r.get(TASK.ID),
@@ -142,5 +144,13 @@ public class TaskRepository {
                         r.get(ASSIGNED_TASK.DUE_DATE),
                         r.get(USER.USER_NAME)
                 ));
+    }
+
+    public void setTaskDeleted(UUID taskId) {
+        dslContext
+                .update(TASK)
+                .set(TASK.DELETED, true)
+                .where(TASK.ID.eq(taskId))
+                .execute();
     }
 }

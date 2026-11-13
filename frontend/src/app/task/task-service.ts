@@ -59,4 +59,8 @@ export class TaskService {
   async updateTask(taskId: string, request: UpdateTaskRequest): Promise<TaskDetailResponse> {
     return firstValueFrom(this.http.put<TaskDetailResponse>(`/api/tasks/${taskId}`, request));
   }
+
+  async deleteTask(taskId: string): Promise<void> {
+    await firstValueFrom(this.http.delete(`/api/tasks/${taskId}`));
+  }
 }

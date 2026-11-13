@@ -17,6 +17,7 @@ import { TaskDetailResponse } from '../task.model';
 import { SnackbarService } from '../../snackbar/snackbar-service';
 import { dueLabel, isOverdue } from '../due-date';
 import { EditTaskDialog } from '../edit-task-dialog/edit-task-dialog';
+import { ConfirmDialog, ConfirmDialogData } from '../../misc/confirm-dialog/confirm-dialog';
 
 @Component({
   imports: [
@@ -98,6 +99,42 @@ export class TaskDetailDialog implements OnInit {
 
     this.task.set(updated);
     this.snackbar.success('Aufgabe gespeichert.');
+  }
+
+  protected async deleteTask(): Promise<void> {
+    const task = this.task();
+
+    if (!task) {
+      return;
+    }
+
+    const dialogRef = this.dialog.open<ConfirmDialog, ConfirmDialogData, boolean>(ConfirmDialog, {
+      data: {
+        title: 'Aufgabe löschen',
+        message:
+          `${task.name} wird gelöscht. `,
+        confirmLabel: 'Löschen',
+        delete: true,
+      },
+      width: '420px',
+    });
+
+    const confirmed = await firstValueFrom(dialogRef.afterClosed());
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.busy.set(true);
+
+    try {
+      await this.taskService.deleteTask(this.taskId);
+      this.snackbar.success(`${task.name} wurde gelöscht.`);
+      this.dialogRef.close();
+    } catch {
+      this.snackbar.error('Aufgabe konnte nicht gelöscht werden.');
+      this.busy.set(false);
+    }
   }
 
   protected async complete(): Promise<void> {

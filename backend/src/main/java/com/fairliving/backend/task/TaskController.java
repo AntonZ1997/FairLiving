@@ -68,4 +68,12 @@ public class TaskController {
         UUID userId = currentUserProvider.get(authentication).getId();
         return ResponseEntity.ok(taskService.updateTask(taskId, userId, request));
     }
+
+    @DeleteMapping("/tasks/{taskId}")
+    public ResponseEntity<TaskDetailResponse> deleteTask(@PathVariable UUID taskId, Authentication authentication) {
+        UUID userId = currentUserProvider.get(authentication).getId();
+        taskService.deleteTask(taskId, userId);
+        return ResponseEntity.noContent().build();
+    }
+
 }

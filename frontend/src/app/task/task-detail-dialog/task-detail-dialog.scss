@@ -60,3 +60,9 @@
   margin: 0 0 1rem;
   white-space: pre-wrap;
 }
+
+.delete {
+  --mat-button-outlined-label-text-color: var(--error);
+  --mat-button-outlined-outline-color: var(--error);
+  --mat-button-outlined-state-layer-color: var(--error);
+}

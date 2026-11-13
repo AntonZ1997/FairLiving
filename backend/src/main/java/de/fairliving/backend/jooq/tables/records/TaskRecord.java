@@ -118,6 +118,20 @@ public class TaskRecord extends UpdatableRecordImpl<TaskRecord> {
         return (Boolean) get(6);
     }
 
+    /**
+     * Setter for <code>public.task.deleted</code>.
+     */
+    public void setDeleted(Boolean value) {
+        set(7, value);
+    }
+
+    /**
+     * Getter for <code>public.task.deleted</code>.
+     */
+    public Boolean getDeleted() {
+        return (Boolean) get(7);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -141,7 +155,7 @@ public class TaskRecord extends UpdatableRecordImpl<TaskRecord> {
     /**
      * Create a detached, initialised TaskRecord
      */
-    public TaskRecord(UUID id, UUID householdId, String name, String description, UUID difficultyId, Integer intervalDays, Boolean active) {
+    public TaskRecord(UUID id, UUID householdId, String name, String description, UUID difficultyId, Integer intervalDays, Boolean active, Boolean deleted) {
         super(Task.TASK);
 
         setId(id);
@@ -151,6 +165,7 @@ public class TaskRecord extends UpdatableRecordImpl<TaskRecord> {
         setDifficultyId(difficultyId);
         setIntervalDays(intervalDays);
         setActive(active);
+        setDeleted(deleted);
         resetTouchedOnNotNull();
     }
 }

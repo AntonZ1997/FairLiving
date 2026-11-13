@@ -194,4 +194,18 @@ public class TaskService {
 
         return taskRepository.fetchTaskDetails(taskId, householdMember.getId()).orElseThrow();
     }
+
+    @Transactional
+    public void deleteTask(UUID taskId, UUID userId) {
+        TaskRecord task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException(taskId));
+
+        householdService.requireMembership(task.getHouseholdId(), userId);
+
+        if(task.getActive()) {
+            throw new TaskIsAlreadyActiveException(taskId);
+        }
+
+        taskRepository.setTaskDeleted(taskId);
+    }
 }
